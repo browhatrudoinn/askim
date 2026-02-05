@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>🤍 Sana Bir Sürpriz</title>
+<link rel="icon" href="https://emojiapi.dev/api/v1/red_heart/64.png">
+
+<style>
+body {
+margin: 0;
+background: linear-gradient(#ffe6eb, #fff);
+font-family: Arial, sans-serif;
+text-align: center;
+overflow-x: hidden;
+color: #333;
+padding: 40px;
+}
+h1 { color: #c9184a; }
+.box {
+background: white;
+border-radius: 15px;
+padding: 25px;
+max-width: 500px;
+margin: 20px auto;
+box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+button {
+background: #ff4d6d;
+color: white;
+border: none;
+padding: 12px 22px;
+border-radius: 25px;
+font-size: 16px;
+cursor: pointer;
+}
+#finalMessage { display: none; font-size: 18px; color: #6a040f; }
+
+/* KALP ANİMASYONU */
+.heart {
+position: fixed;
+bottom: -20px;
+font-size: 20px;
+animation: floatUp 6s linear infinite;
+color: #ff4d6d;
+}
+@keyframes floatUp {
+0% { transform: translateY(0); opacity: 1; }
+100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ simgem ❤️</h1>
+<p>Bu sayfa sadece sana 🤍</p>
+
+<div class="box">
+<p>📅 <strong>10 Aralık 2024</strong> — Tanıştığımız gün</p>
+<p>💞 <strong>3 Mart 2025</strong> — Biz olduğumuz gün</p>
+<hr>
+<p id="daysMeet"></p>
+<p id="daysLove"></p>
+</div>
+
+<div class="box">
+<h3>Bizden anlar 🤍</h3>
+<img id="slider" src="foto1.jpg" style="width:100%; border-radius:15px;">
+</div>
+
+<button onclick="showMessage()">Buna bas 💖</button>
+
+<div id="finalMessage" class="box">
+<p>Seni tanıdığım gün, hayatın yön değiştirdiği gündü.</p>
+<p>Seninle geçen her an kalbimin doğru yerde olduğunu kanıtlıyor.</p>
+<p>Bu site küçük bir sürpriz olabilir ama sana olan hislerim kocaman.</p>
+<p><strong>Gelecekteki tüm güzel anlarımda da hep sen ol 🤍</strong></p>
+</div>
+
+<audio autoplay loop>
+<source src="https://files.catbox.moe/7c1j9n.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const meetDate = new Date("2024-12-10");
+const loveDate = new Date("2025-03-03");
+const today = new Date();
+const day = 1000 * 60 * 60 * 24;
+
+document.getElementById("daysMeet").innerHTML =
+"Tanışalı <strong>" + Math.floor((today - meetDate) / day) + "</strong> gün oldu 🤍";
+
+document.getElementById("daysLove").innerHTML =
+"Sevgili olalı <strong>" + Math.floor((today - loveDate) / day) + "</strong> gün oldu 💞";
+
+function showMessage() {
+document.getElementById("finalMessage").style.display = "block";
+}
+
+const photos = ["foto1.jpg", "foto2.jpg", "foto3.jpg"];
+let i = 0;
+setInterval(() => {
+i = (i + 1) % photos.length;
+document.getElementById("slider").src = photos[i];
+}, 2500);
+
+setInterval(() => {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤";
+heart.style.left = Math.random() * 100 + "vw";
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
